@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\{Address,AddressGroup,Tag,User};
-use Faker\Factory;
 use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
@@ -31,18 +30,15 @@ class UserSeeder extends Seeder
         // Reset the factory order counter
         \App\Models\User::resetOrder();
 
-        $this->tags = Tag::all();
-
-        $faker = Factory::create();
-
-        $this->addresses = Address::select('id')->get();
+        $tags = Tag::all();
+        $addresses = Address::select('id')->get();
 
         $users = User::factory(self::$userCount)
             ->create()
-            ->each(function ($user) use ($faker) {
+            ->each(function ($user) use ($tags, $addresses) {
                 $assignedTagCount = rand(1,5);
-                $user->tags()->sync($this->tags->random($assignedTagCount)->pluck('id')->toArray());
-                $user->address()->save($this->addresses->random(1)->first());
+                $user->tags()->sync($tags->random($assignedTagCount)->pluck('id')->toArray());
+                $user->address()->save($addresses->random(1)->first());
             });
 
         // Assign parent_id to some users after all users are created

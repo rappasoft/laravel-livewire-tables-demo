@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Traits\PersistsDemoOrder;
 use App\Models\News;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -14,7 +15,10 @@ use App\Traits\DemoTablesTrait;
 
 class NewsTable extends DataTableComponent
 {
+    use PersistsDemoOrder;
     use DemoTablesTrait;
+
+    private const ORDER_COLUMN = 'sort_order';
 
     public $myParam = 'Default123';
 
@@ -77,7 +81,8 @@ class NewsTable extends DataTableComponent
             ->setHideBulkActionsWhenEmptyEnabled()
             ->setEagerLoadAllRelationsEnabled()
             
-             ->setDefaultReorderSort('sort_order', 'desc');
+            ->setDefaultReorderSort(self::ORDER_COLUMN, 'asc')
+            ->setDefaultSort(self::ORDER_COLUMN, 'asc');
 
     }
 
@@ -90,7 +95,9 @@ class NewsTable extends DataTableComponent
             ->deselected()
             ->excludeFromColumnSelect(),
             
-            Column::make('sort_order', 'sort_order')
+            BooleanColumn::make('Active', 'active')->sortable(),
+
+            Column::make('Order', 'sort_order')
             ->sortable()
             ->collapseOnMobile(),
             
@@ -155,11 +162,4 @@ class NewsTable extends DataTableComponent
 
         $this->clearSelected();
     }
-
-
-    public function reorder(array $items): void
-    {
-        News::upsert($items, [$this->getPrimaryKey()], ['sort_order']);
-    }
-
 }

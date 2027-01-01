@@ -2,11 +2,12 @@
 
 namespace App\Livewire;
 
+use App\Traits\PersistsDemoOrder;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
 use Rappasoft\LaravelLivewireTables\Views\Columns\{BooleanColumn, ButtonGroupColumn, ComponentColumn, DateColumn, ImageColumn, LinkColumn};
@@ -20,8 +21,11 @@ use Illuminate\Database\Eloquent\Collection;
 
 class UsersTable extends DataTableComponent
 {
+    use PersistsDemoOrder;
     use TestFilterTrait;
     use DemoTablesTrait;
+
+    private const ORDER_COLUMN = 'sort';
 
     public $myParam = 'Default';
 
@@ -130,8 +134,8 @@ class UsersTable extends DataTableComponent
           //      'style' => 'background-color: green;',
           //      'default' => true
           //  ])
-            ->setDefaultReorderSort('sort', 'asc')
-            ->setDefaultSort('sort', 'asc')
+            ->setDefaultReorderSort(self::ORDER_COLUMN, 'asc')
+            ->setDefaultSort(self::ORDER_COLUMN, 'asc')
             ->setEagerLoadAllRelationsDisabled()
             ->setPaginationMethod('cursor')
             ->setPerPageAccepted([10, 25, 50, 100])
@@ -486,13 +490,19 @@ class UsersTable extends DataTableComponent
         ];
     }
 
-    public function export()
+    public function export(): StreamedResponse
     {
-        $users = $this->getSelected();
-
+        $ids = $this->builder()->whereKey($this->getSelected())->orderBy('id')->pluck('id');
         $this->clearSelected();
-        dd($users);
-                //return Excel::download(new UsersExport($users), 'users.xlsx');
+
+        return response()->streamDownload(function () use ($ids) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, ['user_id'], ',', '"', '');
+            foreach ($ids as $id) {
+                fputcsv($file, [(int) $id], ',', '"', '');
+            }
+            fclose($file);
+        }, 'selected-users.csv', ['Content-Type' => 'text/csv']);
     }
 
     public function activate()
@@ -508,14 +518,6 @@ class UsersTable extends DataTableComponent
 
         $this->clearSelected();
     }
-
-    public function reorder(array $items): void
-    {
-        foreach ($items as $item) {
-            User::find($item[$this->getPrimaryKey()])->update([$this->getDefaultReorderColumn() => (int)$item[$this->getDefaultReorderColumn()]]);
-        }
-    }
-
 
     public function rendering()
     {
@@ -538,7 +540,4 @@ class UsersTable extends DataTableComponent
        // $this->updateFilterOptions();
 
     }
-
-
-
 }
