@@ -25,7 +25,6 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             NewsSeeder::class,
             ArticleSeeder::class,
-            UserPhotoSeeder::class,
             NewsTopicSeeder::class,
             PetSeeder::class,
         ]);

@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Traits\PersistsDemoOrder;
 use App\Models\Article;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,6 +22,9 @@ use Illuminate\Support\Facades\Storage;
 
 class ArticleTable extends DataTableComponent
 {
+    use PersistsDemoOrder;
+    private const ORDER_COLUMN = 'sort_order';
+
     public $myParam = 'Default123';
 
 
@@ -82,7 +86,8 @@ class ArticleTable extends DataTableComponent
             ->setQueryStringAlias('article-table')
             ->setHideBulkActionsWhenEmptyEnabled()
             ->setEagerLoadAllRelationsEnabled()
-             ->setDefaultReorderSort('id', 'desc');
+            ->setDefaultReorderSort(self::ORDER_COLUMN, 'asc')
+            ->setDefaultSort(self::ORDER_COLUMN, 'asc');
 
     }
 
@@ -92,6 +97,9 @@ class ArticleTable extends DataTableComponent
 
 
         return [
+            Column::make('Order', 'sort_order')->sortable(),
+            BooleanColumn::make('Published', 'is_published')->sortable(),
+
             Column::make('Article ID', 'id')
             ->sortable()
             ->collapseOnMobile()
@@ -175,7 +183,4 @@ class ArticleTable extends DataTableComponent
 
         $this->clearSelected();
     }
-
-
-
 }

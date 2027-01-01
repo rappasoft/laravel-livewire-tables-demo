@@ -6,25 +6,32 @@ Public demo: [tables.rappasoft.com](https://tables.rappasoft.com), with [Tailwin
 
 ## Published package
 
-`composer.json` requires the stable `^3.10` release from Packagist, and the lockfile pins v3.10.0. No sibling package checkout is needed. For an intentional package update, run `composer update rappasoft/laravel-livewire-tables` and rerun the checks below.
+`composer.json` requires Tables `^3.11` from Packagist. The lockfile pins v3.11.0. Use `composer install` with Laravel 12.78+ and Livewire 4.4.14+ within their respective major versions. No sibling checkout is needed. On upgrades, check the installed version against the published tag, run the test suite and apply the pending migration before serving requests.
 
 ## Setup
 
 ```bash
+cp .env.example .env
 composer install
-npm install && npm run build
+php artisan key:generate
+npm ci && npm run build
 touch database/database.sqlite
 php artisan migrate --seed
 php artisan serve
 ```
+
+The default seeder uses a local placeholder when an avatar file is missing and runs without network access. Use only synthetic demo data. Existing demo databases need `php artisan migrate` for article ordering and news activation. Existing article IDs and publication flags are preserved. User exports contain only the selected demo IDs.
 
 The local Herd site is `http://tables-livewire4.test` (`herd link tables-livewire4 --isolate=8.4 --update-env`). The existing `tables.test` points to a separate scratch demo. The demo displays its installed Tables and Livewire versions; the package's v3 version is separate from Livewire's major version.
 
 ## Checks
 
 ```bash
-php artisan test
+composer validate --strict
+composer audit --locked
+npm audit
 npm run build
+php artisan test
 ```
 
 Browser checks should exercise the table selector, search, filters, pagination, bulk actions, column selection and drag-and-save reordering on `/tailwind`, plus the feature pages below.

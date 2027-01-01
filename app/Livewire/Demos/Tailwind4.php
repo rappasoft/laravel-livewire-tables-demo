@@ -2,9 +2,8 @@
 
 namespace App\Livewire\Demos;
 
-use Livewire\Component;
-use Livewire\Attributes\Url;
 use App\Traits\DemoTrait;
+use Livewire\Component;
 
 class Tailwind4 extends Component
 {
@@ -13,11 +12,12 @@ class Tailwind4 extends Component
     public function mount()
     {
         $this->originalTheme = 'tw4';
-        $this->setTableTheme('tw4');
     }
 
     public function render()
     {
+        $this->prepareDemo();
+
         return view('page.tablecomponent')->layout('layouts.tw4');
 
     }

@@ -2,17 +2,19 @@
 
 namespace App\Traits;
 
-use Livewire\Attributes\Url;
 use Illuminate\Support\Facades\App;
+use Livewire\Attributes\Locked;
+use Livewire\Attributes\Url;
 
-trait DemoTrait {
- 
+trait DemoTrait
+{
+    #[Locked]
     public string $originalTheme;
 
     #[Url(as: 'filter-layout', keep: true)]
     public string $filterLayout = 'popover';
 
-    public $filterDemoKey = '';
+    public string $filterDemoKey = '';
 
     #[Url(as: 'selected-table', keep: true)]
     public $selectedTable = 'users-table';
@@ -26,59 +28,29 @@ trait DemoTrait {
     #[Url(as: 'chosenLocale', keep: true)]
     public string $chosenLocale = 'en';
 
-    public array $availableLocales = [];
-
-
-    public function updatedTheme(string $theme)
+    protected function prepareDemo(): void
     {
-        $this->setTableTheme($theme);        
-
-    }
-
-    public function updatedChosenLocale($val)
-    {
-        $this->checkAndUpdateChosenLocale($val);
-
-
-    }
-
-    public function checkAndUpdateChosenLocale($val)
-    {
-        if (empty($this->availableLocales))
-        {
-            $this->availableLocales = config('app.available_locales', []);
+        // Query strings and Livewire updates must select an actual demo component.
+        if (! in_array($this->selectedTable, ['article-table', 'news-table', 'pets-table', 'users-table'], true)) {
+            $this->selectedTable = 'users-table';
         }
 
-        if (in_array($val, $this->availableLocales))
-        {
-            App::setLocale($val);
+        if (! in_array($this->filterLayout, ['popover', 'slide-down'], true)) {
+            $this->filterLayout = 'popover';
         }
 
-    }
+        $this->theme = $this->originalTheme;
+        $this->tableTheme = match ($this->originalTheme) {
+            'bs4' => 'bootstrap-4',
+            'bs5' => 'bootstrap-5',
+            default => 'tailwind',
+        };
 
-    public function setTableTheme(string $theme)
-    {
-        $this->theme = $theme;
-        $this->tableTheme = "tailwind";
-
-        if ($theme == "bs4")
-        {
-            $this->tableTheme = "bootstrap-4";
+        if (! in_array($this->chosenLocale, config('app.available_locales', []), true)) {
+            $this->chosenLocale = 'en';
         }
-        else if ($theme == "bs5")
-        {
-            $this->tableTheme = "bootstrap-5";
-        }
-    }
 
-    public function setFilterDemoKey()
-    {
-        $this->filterDemoKey = $this->selectedTable.'-'.$this->filterLayout.'-'.$this->theme.'-'.$this->chosenLocale;
-    }
-
-    public function rendering()
-    {
-        $this->checkAndUpdateChosenLocale($this->chosenLocale);
-        $this->setFilterDemoKey();
+        App::setLocale($this->chosenLocale);
+        $this->filterDemoKey = implode('-', [$this->selectedTable, $this->filterLayout, $this->theme, $this->chosenLocale]);
     }
 }

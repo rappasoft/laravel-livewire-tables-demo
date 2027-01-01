@@ -12,11 +12,12 @@ class Bootstrap extends Component
     public function mount(string $version): void
     {
         $this->originalTheme = 'bs'.$version;
-        $this->setTableTheme($this->originalTheme);
     }
 
     public function render()
     {
+        $this->prepareDemo();
+
         return view('page.bootstrap')->layout('layouts.bootstrap', [
             'version' => $this->originalTheme === 'bs4' ? '4' : '5',
         ]);

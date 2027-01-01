@@ -18,7 +18,9 @@ class ArticleSeeder extends Seeder
     {
         
         // You should not need to  modify anything below this point!
-        Article::factory(1000)->create();
+        Article::factory(1000)
+            ->sequence(fn ($sequence) => ['sort_order' => $sequence->index + 1])
+            ->create();
 
     }
 }
