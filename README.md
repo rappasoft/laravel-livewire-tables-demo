@@ -56,3 +56,5 @@ Browser checks should exercise the table selector, search, filters, pagination, 
 | `/test` | Scratch page for ad-hoc testing |
 
 After editing Blade files run `php artisan view:clear`; after config/.env changes run `php artisan config:clear`.
+
+[Support this project](https://www.buymeacoffee.com/rappasoft)
