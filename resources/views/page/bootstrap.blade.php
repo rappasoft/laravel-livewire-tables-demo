@@ -15,7 +15,7 @@
             </div>
         </div>
     </div>
-    <div class="card" wire:key="{{ $filterDemoKey }}-wrapper">
+    <div class="card" lang="{{ $chosenLocale }}" dir="{{ in_array($chosenLocale, ['ar', 'fa'], true) ? 'rtl' : 'ltr' }}" wire:key="{{ $filterDemoKey }}-wrapper">
         <div class="card-body">
             <livewire:dynamic-component :key="$filterDemoKey" :is="$selectedTable" theme="{{ $tableTheme }}" filterLayout="{{ $filterLayout }}" />
         </div>
