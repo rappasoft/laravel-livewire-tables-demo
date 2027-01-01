@@ -17,8 +17,8 @@ class RelationshipTypesTable extends Component
             ->layout('layouts.feature-demo', [
                 'title' => 'Relationship Types',
                 'badge' => 'v3',
-                'description' => 'Display data from relationship types: hasOne, belongsTo, hasMany, belongsToMany, and nested relationships.',
-                'code' => "ArrayColumn::make('Articles', 'id')->data(...)->outputFormat(...)",
+                'description' => 'Follow a user’s family across three generations. Search or sort by Parent and Grandparent.',
+                'code' => "Column::make('Grandparent', 'parent.parent.name')",
                 'gradient' => 'from-indigo-500 to-purple-600',
             ]);
     }

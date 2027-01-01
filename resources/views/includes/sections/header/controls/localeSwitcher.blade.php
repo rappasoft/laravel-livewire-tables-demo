@@ -4,4 +4,5 @@
     <option value='es'>Spanish</option>
     <option value='it'>Italian</option>
     <option value='fa'>Farsi</option>
+    <option value='ar'>Arabic</option>
 </select>

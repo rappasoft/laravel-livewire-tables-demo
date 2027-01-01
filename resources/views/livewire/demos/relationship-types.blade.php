@@ -22,7 +22,7 @@
                 Overview
             </h3>
             <p class="text-slate-400 mb-4">
-                Livewire Tables supports all Laravel relationship types, allowing you to display and interact with related model data directly in your table columns. This includes hasOne, belongsTo, hasMany, belongsToMany, hasManyThrough, hasOneThrough, and nested relationships.
+                This table uses dot notation for single records and nested relationships. Collection columns show related articles and tags.
             </p>
         </div>
 
@@ -49,22 +49,24 @@ public function builder(): Builder
 
         <!-- belongsTo -->
         <div>
-            <h3 class="text-lg font-semibold text-white mb-3 flex items-center">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-3 flex items-center">
                 <span class="w-6 h-6 bg-green-500/20 rounded flex items-center justify-center mr-2 text-green-400 text-sm">2</span>
-                belongsTo Relationship
+                Three generations with belongsTo
             </h3>
-            <p class="text-slate-400 mb-4">
-                Access parent model data:
+            <p class="text-slate-700 dark:text-slate-300 mb-4">
+                Each user can have a parent in the same table. Follow <code>parent</code> twice to reach the grandparent.
+                Try searching for a grandparent’s name to see the users linked to them. Missing relatives appear as “No parent” or “No grandparent”.
             </p>
-            <pre class="bg-slate-800/50 rounded-lg p-4 text-sm overflow-x-auto"><code class="text-slate-300">// User belongsTo Parent (self-referencing)
+            <pre class="bg-slate-800 rounded-lg p-4 text-sm overflow-x-auto"><code class="text-slate-300">// User → Parent → Grandparent
 Column::make('Parent', 'parent.name')
     ->sortable()
-    ->searchable(),
+    ->searchable()
+    ->format(fn (?string $value) => $value ?? 'No parent'),
 
-public function builder(): Builder
-{
-    return User::query()->with('parent');
-}</code></pre>
+Column::make('Grandparent', 'parent.parent.name')
+    ->sortable()
+    ->searchable()
+    ->format(fn (?string $value) => $value ?? 'No grandparent'),</code></pre>
         </div>
 
         <!-- Nested -->
@@ -175,7 +177,7 @@ public function builder(): Builder
         <div class="bg-gradient-to-r from-orange-500/10 to-red-500/10 rounded-xl p-6 border border-orange-500/20">
             <h3 class="text-lg font-semibold text-white mb-4">⚠️ Important: Eager Loading</h3>
             <p class="text-slate-300 mb-4">
-                Always eager load relationships to avoid N+1 query problems:
+                Tables joins the two parent names directly. Eager load relationships accessed through models in callbacks to avoid extra queries.
             </p>
             <pre class="bg-slate-800/50 rounded-lg p-4 text-sm overflow-x-auto mb-4"><code class="text-slate-300">// ✅ Correct - eager load all relationships
 public function builder(): Builder
@@ -184,7 +186,6 @@ public function builder(): Builder
         ->with([
             'address',
             'address.group.city',
-            'parent',
             'articles',
             'tags',
             'addressgroup',
@@ -209,7 +210,7 @@ public function builder(): Builder
                     <svg class="w-5 h-5 text-cyan-400 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
-                    <span><strong class="text-white">All Relationship Types</strong> — Supports hasOne, belongsTo, hasMany, belongsToMany, hasOneThrough, hasManyThrough, and nested relationships</span>
+                    <span><strong class="text-white">Self-referencing relationships</strong> — Display a parent and grandparent from the same users table</span>
                 </li>
                 <li class="flex items-start">
                     <svg class="w-5 h-5 text-cyan-400 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -221,13 +222,13 @@ public function builder(): Builder
                     <svg class="w-5 h-5 text-cyan-400 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
-                    <span><strong class="text-white">Sortable & Searchable</strong> — All relationship columns can be sorted and searched</span>
+                    <span><strong class="text-white">Sortable & Searchable</strong> — Search and sort joined fields such as parent and grandparent names</span>
                 </li>
                 <li class="flex items-start">
                     <svg class="w-5 h-5 text-cyan-400 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
-                    <span><strong class="text-white">Nullable Support</strong> — Gracefully handles missing relationships with empty string fallback</span>
+                    <span><strong class="text-white">Nullable Support</strong> — Show a fallback label when a relative is missing</span>
                 </li>
             </ul>
         </div>
