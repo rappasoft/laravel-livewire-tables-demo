@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c00afb8256d21a4e07990d03d6bf077e",
+    "content-hash": "aa1d5a93e83c0e6b66dfa58cf4b08914",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -3563,24 +3563,24 @@
         },
         {
             "name": "rappasoft/laravel-livewire-tables",
-            "version": "v3.10.0",
+            "version": "v3.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rappasoft/laravel-livewire-tables.git",
-                "reference": "36bb921699659bdb0a1bd8ea7514e3c81703d392"
+                "reference": "7acedfe2cf6160989eea3ad05c8173bc0ea87ca7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rappasoft/laravel-livewire-tables/zipball/36bb921699659bdb0a1bd8ea7514e3c81703d392",
-                "reference": "36bb921699659bdb0a1bd8ea7514e3c81703d392",
+                "url": "https://api.github.com/repos/rappasoft/laravel-livewire-tables/zipball/7acedfe2cf6160989eea3ad05c8173bc0ea87ca7",
+                "reference": "7acedfe2cf6160989eea3ad05c8173bc0ea87ca7",
                 "shasum": ""
             },
             "require": {
                 "blade-ui-kit/blade-heroicons": "^2.1",
                 "illuminate/contracts": "^10.0|^11.0|^12.0|^13.0",
                 "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
-                "livewire/livewire": "^3.0|^4.0",
-                "php": "^8.1|^8.2|^8.3|^8.4"
+                "livewire/livewire": "^3.8.15 || ^4.4.14",
+                "php": "^8.1"
             },
             "require-dev": {
                 "brianium/paratest": "^5.0|^6.0|^7.0|^8.0|^9.0",
@@ -3632,7 +3632,7 @@
             ],
             "support": {
                 "issues": "https://github.com/rappasoft/laravel-livewire-tables/issues",
-                "source": "https://github.com/rappasoft/laravel-livewire-tables/tree/v3.10.0"
+                "source": "https://github.com/rappasoft/laravel-livewire-tables/tree/v3.11.0"
             },
             "funding": [
                 {
@@ -3640,8 +3640,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-20T19:04:35+00:00",
-            "published-time": "2026-10-20T19:04:59+00:00"
+            "time": "2027-01-01T22:17:07+00:00",
+            "published-time": "2027-01-01T22:22:25+00:00"
         },
         {
             "name": "symfony/clock",

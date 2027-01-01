@@ -6,7 +6,7 @@ Public demo: [tables.rappasoft.com](https://tables.rappasoft.com), with [Tailwin
 
 ## Published package
 
-`composer.json` requires the stable `^3.10` release from Packagist, and the lockfile pins v3.10.0. No sibling package checkout is needed. Keep the demo on Laravel 12.78+ and Livewire 4.4.14+ within their respective major versions. Before deploying the Tables security update, refresh this lockfile with the published fixed Tables version and rerun the checks below. A local package checkout used during testing is never a production dependency.
+`composer.json` requires Tables `^3.11` from Packagist. The lockfile pins v3.11.0. Use `composer install` with Laravel 12.78+ and Livewire 4.4.14+ within their respective major versions. No sibling checkout is needed. On upgrades, check the installed version against the published tag, run the test suite and apply the pending migration before serving requests.
 
 ## Setup
 
