@@ -41,7 +41,12 @@ class UserSeeder extends Seeder
                 $user->address()->save($addresses->random(1)->first());
             });
 
-        // Assign parent_id to some users after all users are created
+        // Reserve the first three new users for the self-join example.
+        $users[0]->update(['name' => 'Ada Rivera']);
+        $users[1]->update(['name' => 'Morgan Rivera', 'parent_id' => $users[0]->id]);
+        $users[2]->update(['name' => 'Jamie Rivera', 'parent_id' => $users[1]->id]);
+
+        // Assign parents at random to some of the remaining users.
         $allUserIds = $users->pluck('id')->toArray();
         $users->skip(3)->each(function ($user) use ($allUserIds) {
             if (rand(0, 1)) { // 50% chance of having a parent

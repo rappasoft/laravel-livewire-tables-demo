@@ -84,7 +84,7 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
-    'available_locales' => ['en', 'fr', 'es', 'it', 'fa'],
+    'available_locales' => ['en', 'fr', 'es', 'it', 'fa', 'ar'],
 
     /*
     |--------------------------------------------------------------------------

@@ -4,9 +4,11 @@ A small Laravel app that demos [rappasoft/laravel-livewire-tables](https://githu
 
 Public demo: [tables.rappasoft.com](https://tables.rappasoft.com), with [Tailwind](https://tables.rappasoft.com/tailwind), [Bootstrap 4](https://tables.rappasoft.com/bootstrap-4) and [Bootstrap 5](https://tables.rappasoft.com/bootstrap-5) examples.
 
+Choose Arabic from the Locale menu to try the translated controls and selection prompts, or [open Bootstrap 5 in Arabic](https://tables.rappasoft.com/bootstrap-5?chosenLocale=ar).
+
 ## Published package
 
-`composer.json` requires Tables `^3.11` from Packagist. The lockfile pins v3.11.0. Use `composer install` with Laravel 12.78+ and Livewire 4.4.14+ within their respective major versions. No sibling checkout is needed. On upgrades, check the installed version against the published tag, run the test suite and apply the pending migration before serving requests.
+`composer.json` requires Tables `^3.12` from Packagist. The lockfile pins v3.12.0. Use `composer install` with Laravel 12.78+ and Livewire 4.4.14+ within their respective major versions. No sibling checkout is needed. On upgrades, check the installed version against the published tag, run the test suite, then review and apply any pending migrations before serving requests.
 
 ## Setup
 
@@ -23,6 +25,14 @@ php artisan serve
 The default seeder uses a local placeholder when an avatar file is missing and runs without network access. Use only synthetic demo data. Existing demo databases need `php artisan migrate` for article ordering and news activation. Existing article IDs and publication flags are preserved. User exports contain only the selected demo IDs.
 
 The local Herd site is `http://tables-livewire4.test` (`herd link tables-livewire4 --isolate=8.4 --update-env`). The existing `tables.test` points to a separate scratch demo. The demo displays its installed Tables and Livewire versions; the package's v3 version is separate from Livewire's major version.
+
+## Three generations in one table
+
+The [relationship types demo](https://tables.rappasoft.com/relationship-types) uses `parent.name` and `parent.parent.name` to join the users table twice. The default view lists users with both relatives first, ordered by user ID. Fresh seeds include Jamie Rivera, whose parent is Morgan Rivera and whose grandparent is Ada Rivera. Search for Ada Rivera and look for Jamie’s row, or select Grandparent to change the sort order.
+
+Existing databases use their own family relationships. This example needs no migration or reseeding. Rows with missing relatives remain visible with a fallback label.
+
+Thanks to [Florent Aeby (@faeby)](https://github.com/rappasoft/laravel-livewire-tables-demo/pull/30) for proposing the nested example.
 
 ## Checks
 
@@ -52,7 +62,7 @@ Browser checks should exercise the table selector, search, filters, pagination, 
 | `/row-classes` | Conditional row/cell styling (`setTrAttributes()` / `setTdAttributes()`) |
 | `/empty-state` | Custom empty message (`setEmptyMessage()`) |
 | `/relationships` | Aggregate columns: `CountColumn`, `SumColumn`, `AvgColumn` |
-| `/relationship-types` | `ArrayColumn` and relationship display columns |
+| `/relationship-types` | Parent and grandparent self-joins, nested addresses and `ArrayColumn` collections |
 | `/test` | Scratch page for ad-hoc testing |
 
 After editing Blade files run `php artisan view:clear`; after config/.env changes run `php artisan config:clear`.

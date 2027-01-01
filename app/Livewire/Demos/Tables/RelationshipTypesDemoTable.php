@@ -48,14 +48,18 @@ class RelationshipTypesDemoTable extends DataTableComponent
                 ->footer(fn() => '<em class="text-gray-500 text-xs">hasOne</em>')
                 ->html(),
 
-            // belongsTo relationship - parent user
+            // Reuse the same belongsTo relation for both generations (faeby, demo #30).
             Column::make('Parent', 'parent.name')
                 ->sortable()
                 ->searchable()
-                ->format(fn($value) => $value ?? '<em class="text-gray-400 text-sm">No parent</em>')
-                ->html()
-                ->footer(fn() => '<em class="text-gray-500 text-xs">belongsTo</em>')
-                ->html(),
+                ->format(fn (?string $value) => $value ?? 'No parent')
+                ->footer(fn () => 'parent.name'),
+
+            Column::make('Grandparent', 'parent.parent.name')
+                ->sortable()
+                ->searchable()
+                ->format(fn (?string $value) => $value ?? 'No grandparent')
+                ->footer(fn () => 'parent.parent.name'),
 
             // Nested relationships - address → group → city
             Column::make('City', 'address.group.city.name')
@@ -116,9 +120,13 @@ class RelationshipTypesDemoTable extends DataTableComponent
     public function builder(): Builder
     {
         return User::query()
+            // Tables aliases the second self-join as parent_parent. Show complete
+            // families first on existing demo databases until a visitor sorts.
+            ->when(! $this->hasSorts(), fn (Builder $query) => $query
+                ->orderByRaw('CASE WHEN parent_parent.id IS NULL THEN 1 ELSE 0 END')
+                ->orderBy('users.id'))
             ->with([
                 'address.group.city',
-                'parent',
                 'articles',
                 'tags',
             ]);
